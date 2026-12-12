@@ -386,32 +386,74 @@ function final(){
 }
 
 /* ---------- 1 duel ---------- */
+const ENG='🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}';
+const PLAYERS=[['🇦🇷','برشلونة',10,'ميسي'],['🇵🇹','ريال مدريد',7,'كريستيانو رونالدو'],['🇧🇷','برشلونة',10,'رونالدينيو'],['🇫🇷','ريال مدريد',5,'زيدان'],['🇪🇬','ليفربول',11,'محمد صلاح'],['🇫🇷','باريس سان جيرمان',7,'مبابي'],['🇳🇴','مانشستر سيتي',9,'هالاند'],['🇧🇪','مانشستر سيتي',17,'دي بروين'],['🇭🇷','ريال مدريد',10,'مودريتش'],['🇸🇦','الهلال',9,'سامي الجابر'],['🇸🇦','النصر',9,'ماجد عبدالله'],['🇸🇦','الهلال',29,'سالم الدوسري'],['🇧🇷','ريال مدريد',9,'رونالدو البرازيلي'],['🇫🇷','ريال مدريد',9,'بنزيمة'],['🇵🇱','بايرن ميونخ',9,'ليفاندوفسكي'],['🇪🇸','برشلونة',8,'إنييستا'],['🇪🇸','برشلونة',6,'تشافي'],['🇳🇱','ليفربول',4,'فان دايك'],[ENG,'توتنهام',10,'هاري كين'],['🇮🇹','يوفنتوس',1,'بوفون'],['🇩🇪','بايرن ميونخ',1,'نوير'],['🇧🇷','ريال مدريد',7,'فينيسيوس'],['🇸🇳','ليفربول',10,'ساديو ماني'],['🇫🇷','أرسنال',14,'تييري هنري'],['🇨🇮','تشيلسي',11,'دروغبا'],['🇰🇷','توتنهام',7,'سون'],['🇺🇾','برشلونة',9,'سواريز'],['🇩🇿','مانشستر سيتي',26,'رياض محرز'],['🇧🇷','باريس سان جيرمان',10,'نيمار'],['🇸🇪','ميلان',11,'زلاتان'],['🇪🇸','ريال مدريد',4,'سيرخيو راموس'],['🇧🇷','ميلان',22,'كاكا'],[ENG,'مانشستر يونايتد',7,'بيكهام'],[ENG,'ريال مدريد',5,'بيلينغهام'],['🇫🇷','تشيلسي',7,'كانتي'],['🇪🇸','برشلونة',5,'بوسكيتس'],['🇩🇪','ريال مدريد',8,'توني كروس'],['🇵🇹','مانشستر سيتي',20,'برناردو سيلفا'],['🇳🇱','برشلونة',21,'فرينكي دي يونغ'],['🇦🇷','مانشستر سيتي',10,'أغويرو'],['🇧🇷','الهلال',10,'نيمار'],['🇸🇳','النصر',10,'ساديو ماني'],['🇫🇷','الاتحاد',9,'بنزيمة'],['🇭🇷','النصر',77,'بروزوفيتش'],['🇲🇦','باريس سان جيرمان',2,'أشرف حكيمي'],['🇮🇹','ميلان',3,'مالديني'],['🇩🇪','بايرن ميونخ',25,'توماس مولر'],['🇧🇪','تشيلسي',10,'هازارد'],['🇫🇷','مانشستر يونايتد',7,'كانتونا'],['🇳🇱','أياكس',14,'يوهان كرويف'],['🇦🇷','نابولي',10,'مارادونا'],['🇧🇷','سانتوس',10,'بيليه'],['🇵🇹','النصر',7,'كريستيانو رونالدو'],['🇪🇬','الأهلي المصري',22,'أبوتريكة'],[ENG,'ليفربول',8,'جيرارد'],[ENG,'تشيلسي',8,'لامبارد']];
+const CARS={'تويوتا':'كامري كورولا لاندكروزر هايلكس يارس سوبرا برادو فورتشنر','هيونداي':'سوناتا النترا توسان أكسنت سنتافي أزيرا','نيسان':'باترول صني التيما ماكسيما GT-R','شفروليه':'تاهو كابريس سلفرادو كامارو كورفيت ماليبو','فورد':'موستنج اكسبلورر F-150 توروس برونكو اكسبيديشن','هوندا':'أكورد سيفيك CR-V','كيا':'سبورتاج سيراتو K5 بيجاس سورينتو','جي إم سي':'يوكن سييرا','لكزس':'LX ES RX','مرسيدس':'G63','بي إم دبليو':'X5 M3','بورش':'كايين 911 ماكان','فيراري':'F40 SF90','لامبورغيني':'أوروس أفينتادور هوراكان','بوغاتي':'شيرون فيرون','تسلا':'سايبرتراك','جيب':'رانجلر','دودج':'تشارجر تشالنجر','ميتسوبيشي':'باجيرو لانسر','رولز رويس':'فانتوم كولينان','بنتلي':'بنتايغا','لاند روفر':'ديفندر','أودي':'R8','مازدا':'MX-5','ماكلارين':'P1'};
+const CAR_EXTRA=[['موديل 3','تسلا'],['غراند شيروكي','جيب']];
+const TEAMS=[['الهلال','🇸🇦','الرياض','#1d4ed8','#ffffff'],['النصر','🇸🇦','الرياض','#facc15','#1e3a8a'],['الشباب','🇸🇦','الرياض','#ffffff','#111111'],['الاتحاد','🇸🇦','جدة','#facc15','#111111'],['الأهلي','🇸🇦','جدة','#15803d','#ffffff'],['الاتفاق','🇸🇦','الدمام','#15803d','#dc2626'],['ريال مدريد','🇪🇸','مدريد','#ffffff','#c9a227'],['أتلتيكو مدريد','🇪🇸','مدريد','#dc2626','#ffffff','#1e3a8a'],['برشلونة','🇪🇸','برشلونة','#1e3a8a','#9f1239'],['إشبيلية','🇪🇸','إشبيلية','#ffffff','#dc2626'],['فالنسيا','🇪🇸','فالنسيا','#ffffff','#111111','#f97316'],['مانشستر يونايتد',ENG,'مانشستر','#dc2626','#ffffff','#111111'],['مانشستر سيتي',ENG,'مانشستر','#7dd3fc','#ffffff'],['ليفربول',ENG,'ليفربول','#c8102e','#ffffff'],['أرسنال',ENG,'لندن','#ef0107','#ffffff'],['تشيلسي',ENG,'لندن','#034694','#ffffff'],['توتنهام',ENG,'لندن','#ffffff','#132257'],['نيوكاسل',ENG,'نيوكاسل','#111111','#ffffff'],['بايرن ميونخ','🇩🇪','ميونخ','#dc052d','#ffffff'],['دورتموند','🇩🇪','دورتموند','#fde100','#111111'],['يوفنتوس','🇮🇹','تورينو','#111111','#ffffff'],['ميلان','🇮🇹','ميلانو','#fb090b','#111111'],['إنتر ميلان','🇮🇹','ميلانو','#0068a8','#111111'],['روما','🇮🇹','روما','#8e1f2f','#f0bc42'],['نابولي','🇮🇹','نابولي','#12a0d7','#ffffff'],['باريس سان جيرمان','🇫🇷','باريس','#004170','#da291c'],['مارسيليا','🇫🇷','مارسيليا','#ffffff','#2faee0'],['أياكس','🇳🇱','أمستردام','#ffffff','#d2122e'],['بنفيكا','🇵🇹','لشبونة','#e83030','#ffffff'],['سبورتنغ لشبونة','🇵🇹','لشبونة','#008057','#ffffff'],['بورتو','🇵🇹','بورتو','#0055a4','#ffffff'],['غلطة سراي','🇹🇷','إسطنبول','#a90432','#fdb912'],['فنربخشة','🇹🇷','إسطنبول','#163962','#ffed00'],['الأهلي المصري','🇪🇬','القاهرة','#c8102e','#ffffff'],['الزمالك','🇪🇬','القاهرة','#ffffff','#c8102e'],['الوداد','🇲🇦','الدار البيضاء','#dc2626','#ffffff'],['الرجاء','🇲🇦','الدار البيضاء','#15803d','#ffffff'],['الترجي','🇹🇳','تونس','#dc2626','#facc15'],['العين','🇦🇪','العين','#6d28d9','#ffffff'],['إنتر ميامي','🇺🇸','ميامي','#f7b5cd','#111111'],['بوكا جونيورز','🇦🇷','بوينس آيرس','#1e3a8a','#facc15'],['ريفر بليت','🇦🇷','بوينس آيرس','#ffffff','#dc2626']];
+const BUILT={
+ 'لاعبين':()=>PLAYERS.map(([f,c,n,a])=>({h:`<div class="pf">${f}</div><div class="jr"><b>${n}</b></div><div class="pc">${esc(c)}</div>`,a})),
+ 'سيارات':()=>[...Object.entries(CARS).flatMap(([b,m])=>m.split(' ').map(x=>[x,b])),...CAR_EXTRA].map(([m,b])=>({h:`<div class="pf">🚗</div><div class="cm">${esc(m)}</div><div class="pc">وش الشركة؟</div>`,a:b})),
+ 'فرق':()=>TEAMS.map(([a,f,city,...cl])=>({h:`<div class="pf">${f}</div><div class="kit">${cl.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="pc">${esc(city)}</div>`,a}))
+};
+const IDB={d:null,
+ open(){return new Promise(r=>{if(this.d)return r(this.d);try{const q=indexedDB.open('makrak',1);q.onupgradeneeded=()=>q.result.createObjectStore('cats',{keyPath:'n'});q.onsuccess=()=>{this.d=q.result;r(this.d)};q.onerror=()=>r(null)}catch(e){r(null)}})},
+ async all(){const d=await this.open();if(!d)return[];return new Promise(r=>{try{const q=d.transaction('cats').objectStore('cats').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})},
+ async put(o){const d=await this.open();if(!d)return false;return new Promise(r=>{try{const t=d.transaction('cats','readwrite');t.objectStore('cats').put(o);t.oncomplete=()=>r(true);t.onerror=()=>r(false)}catch(e){r(false)}})},
+ async del(n){const d=await this.open();if(!d)return;return new Promise(r=>{try{const t=d.transaction('cats','readwrite');t.objectStore('cats').delete(n);t.oncomplete=()=>r();t.onerror=()=>r()}catch(e){r()}})}
+};
+const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u});
 function duel(){
-  let cat=Object.keys(DUEL)[0],sec=30,st=0;
-  const draw=()=>V(`${head('المواجهة','ساعة شطرنج')}
-  <div class="card"><p style="margin-top:0">لاعب من كل فريق. تطلع صورة، واللي عليه الدور يسمّيها بصوته. إذا جاوب صح تنتقل الساعة للخصم. اللي يخلص وقته أول يخسر.</p>
+  let cat='لاعبين',sec=30,st=0,mine=[];
+  const cats=()=>[...Object.keys(BUILT),...Object.keys(DUEL),...mine.map(m=>m.n)];
+  const draw=()=>{V(`<style>.cu{display:grid;gap:8px;margin-top:8px}.cu label.up{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:2px dashed var(--c0);color:var(--c0);font-weight:900;cursor:pointer}.cu input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.ml{display:flex;flex-wrap:wrap;gap:6px}.ml span{display:inline-flex;align-items:center;gap:6px;background:var(--pan2);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px}.ml button{min-height:32px;min-width:32px;padding:0;border-radius:999px;font-size:14px}</style>
+  ${head('المواجهة','ساعة شطرنج')}
+  <div class="card"><p style="margin-top:0">لاعب من كل فريق. يطلع شي، واللي عليه الدور يسمّيه بصوته. إذا جاوب صح تنتقل الساعة للخصم. اللي يخلص وقته أول يخسر.</p>
   <p class="mut" style="font-size:14px;margin-bottom:6px">صوّروا الباركود عشان تشوفون الوقت والدور بجوالكم.</p>${joinBlock()}
-  <b style="display:block;margin-top:14px">التصنيف</b><div class="row" style="margin-top:8px">${Object.keys(DUEL).map(c=>`<button class="${c===cat?'p':'o'}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div>
+  <b style="display:block;margin-top:14px">التصنيف</b><div class="row" style="margin-top:8px">${cats().map(c=>`<button class="${c===cat?'p':'o'}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <details class="card" style="margin-top:12px;padding:12px"><summary style="font-weight:900;cursor:pointer;min-height:32px">أضف تصنيف بصورك</summary>
+  <div class="cu"><p class="mut" style="margin:0;font-size:14px">اختر صور من جوالك، مثل لاعبين أو شعارات أو سيارات. تنحفظ على هالجوال بس.</p>
+  <input id="cn" placeholder="اسم التصنيف، مثلاً: لاعبين الدوري" maxlength="24">
+  <label class="up" for="cf" id="cfl">اختر الصور</label><input type="file" id="cf" accept="image/*" multiple>
+  <button class="g" data-a="save">احفظ التصنيف</button><p id="cmsg" class="mut" style="margin:0;font-size:14px"></p>
+  ${mine.length?`<div class="ml">${mine.map(m=>`<span>${esc(m.n)} (${m.imgs.length}) <button class="r" data-a="del" data-v="${esc(m.n)}" aria-label="احذف">✕</button></span>`).join('')}</div>`:''}</div></details>
   <b style="display:block;margin-top:14px">الوقت لكل لاعب</b><div class="row" style="margin-top:8px">${[20,30,45].map(s=>`<button class="${s===sec?'p':'o'}" data-a="sec" data-v="${s}">${s} ثانية</button>`).join('')}</div>
   <b style="display:block;margin-top:14px">مين يبدأ؟</b><div class="row" style="margin-top:8px">${[0,1].map(i=>`<button class="${i===st?'p':'o'}" data-a="st" data-v="${i}">${esc(S.t[i].n)}</button>`).join('')}</div>
   <button class="g" style="width:100%;margin-top:18px;font-size:20px" data-a="go">ابدأ المواجهة</button></div>`,
-  {...back,cat:v=>{cat=v;draw()},sec:v=>{sec=+v;draw()},st:v=>{st=+v;draw()},go:()=>play()});
+  {...back,cat:v=>{cat=v;draw()},sec:v=>{sec=+v;draw()},st:v=>{st=+v;draw()},go:()=>play(),
+   del:async v=>{await IDB.del(v);mine=mine.filter(m=>m.n!==v);if(cat===v)cat='لاعبين';draw()},
+   save:async()=>{const n=document.getElementById('cn').value.trim(),fs=[...document.getElementById('cf').files],msg=document.getElementById('cmsg');
+     if(!n){msg.textContent='اكتب اسم للتصنيف.';return}if(!fs.length){msg.textContent='اختر صورة وحدة على الأقل.';return}
+     msg.textContent='جاري تجهيز الصور…';const imgs=[];for(const f of fs){const d=await shrink(f);if(d)imgs.push(d)}
+     const old=mine.find(m=>m.n===n),o={n,imgs:[...(old?old.imgs:[]),...imgs]};
+     if(await IDB.put(o)){mine=[...mine.filter(m=>m.n!==n),o];cat=n;draw()}else msg.textContent='ما قدرنا نحفظ الصور على هالجوال.'}});
+   const cf=document.getElementById('cf');cf.onchange=()=>{document.getElementById('cfl').textContent=cf.files.length?`اخترت ${cf.files.length} صورة`:'اختر الصور'};
+  };
+  function deckOf(c){if(BUILT[c])return BUILT[c]();if(DUEL[c])return splitE(DUEL[c]).map(e=>({h:`<div class="eo">${e}</div>`}));const m=mine.find(x=>x.n===c);return m?m.imgs.map(u=>({h:`<img src="${u}" alt="">`})):[]}
   function play(){
-    const c=[sec,sec];let cur=st,deck=shuf(splitE(DUEL[cat])),k=0,pause=false,last=Date.now();
-    V(`<style>.dc{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;align-items:center}.dc .card{text-align:center;padding:10px 6px;opacity:.45;transition:opacity .2s}.dc .card.on{opacity:1}.dc .px{font-size:clamp(20px,6vw,30px);margin-top:6px}.em{font-size:clamp(90px,28vw,150px);line-height:1.1;text-align:center;background:#fff;border-radius:14px;padding:10px 0}</style>
-    ${head('المواجهة',cat)}
+    const c=[sec,sec];let cur=st,deck=shuf(deckOf(cat)),k=0,pause=false,last=Date.now();
+    if(!deck.length){cat='لاعبين';deck=shuf(deckOf(cat))}
+    V(`<style>.dc{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;align-items:center}.dc .card{text-align:center;padding:10px 6px;opacity:.45;transition:opacity .2s}.dc .card.on{opacity:1}.dc .px{font-size:clamp(18px,5.5vw,28px);margin-top:6px}
+    .em{background:#fff;color:#14102e;border-radius:14px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;text-align:center;padding:6px}.em img{width:100%;height:100%;object-fit:contain}.eo{font-size:clamp(70px,22vw,130px);line-height:1}.pf{font-size:clamp(30px,9vw,52px);line-height:1}.pc{font-weight:900;font-size:clamp(13px,3.6vw,18px);line-height:1.2}
+    .jr{width:62%;aspect-ratio:1.1;background:#14102e;color:#fff;border-radius:22% 22% 10% 10%;display:flex;align-items:center;justify-content:center;clip-path:polygon(25% 0,75% 0,100% 18%,88% 36%,82% 30%,82% 100%,18% 100%,18% 30%,12% 36%,0 18%)}.jr b{font-family:"Press Start 2P";font-size:clamp(18px,6vw,30px)}
+    .cm{font-family:Lalezar;font-size:clamp(26px,8vw,44px);line-height:1.1;direction:auto}.kit{display:flex;width:70%;aspect-ratio:1.4;border-radius:10px;overflow:hidden;border:3px solid #14102e}.kit i{flex:1}
+    .ah{margin-top:10px;min-height:40px;font-size:14px;width:100%;user-select:none;-webkit-user-select:none}</style>
+    ${head('المواجهة',esc(cat))}
     <div class="dc"><div class="card" id="dc0" style="border-color:var(--c0)">${tn(0)}<div class="px t0c" id="dt0"></div></div><div class="em" id="em"></div><div class="card" id="dc1" style="border-color:var(--c1)">${tn(1)}<div class="px t1c" id="dt1"></div></div></div>
-    <p class="c mut" id="who" style="margin:12px 0 0"></p>
+    <button class="o ah" id="ah">اضغط مطولاً لعرض الجواب للمقدم</button>
+    <p class="c mut" id="who" style="margin:10px 0 0"></p>
     <div class="row"><button class="g" style="flex-basis:100%;min-height:64px;font-size:22px" data-a="ok">جاوب صح</button><button class="o" data-a="skip">تخطي (−3 ثواني)</button><button class="o" data-a="pz" id="pz">إيقاف مؤقت</button></div>`,
     {...back,ok:()=>{if(pause)return;cur=1-cur;next();ui()},skip:()=>{if(pause)return;c[cur]-=3;next();ui()},pz:()=>{pause=!pause;last=Date.now();document.getElementById('pz').textContent=pause?'كمّل':'إيقاف مؤقت'}});
+    const ah=document.getElementById('ah'),al=ah.textContent;
+    ah.addEventListener('pointerdown',e=>{e.preventDefault();ah.textContent=deck[k].a||'المقدم يحكم'});['pointerup','pointerleave','pointercancel'].forEach(x=>ah.addEventListener(x,()=>ah.textContent=al));
     const next=()=>{k++;if(k>=deck.length){deck=shuf(deck);k=0}};
-    const ui=()=>{for(const i of[0,1]){document.getElementById('dt'+i).textContent=Math.max(0,c[i]).toFixed(1);document.getElementById('dc'+i).classList.toggle('on',i===cur)}document.getElementById('em').textContent=deck[k];document.getElementById('who').innerHTML='الدور على '+tn(cur);liveMsg(`المواجهة: الدور على ${S.t[cur].n} · باقي ${Math.ceil(c[0])} / ${Math.ceil(c[1])} ثانية`)};
+    const ui=()=>{for(const i of[0,1]){document.getElementById('dt'+i).textContent=Math.max(0,c[i]).toFixed(1);document.getElementById('dc'+i).classList.toggle('on',i===cur)}document.getElementById('em').innerHTML=deck[k].h;ah.style.display=deck[k].a?'':'none';document.getElementById('who').innerHTML='الدور على '+tn(cur);liveMsg(`المواجهة: الدور على ${S.t[cur].n} · باقي ${Math.ceil(c[0])} / ${Math.ceil(c[1])} ثانية`)};
     ui();
     tm=setInterval(()=>{const n=Date.now();if(!pause)c[cur]-=(n-last)/1000;last=n;
       if(c[cur]<=0){stop();c[cur]=0;ui();const w=1-cur;liveMsg('خلص وقت '+S.t[cur].n+'!');setTimeout(()=>result('duel',w?[0,1]:[1,0],'فوز المواجهة'),900);document.getElementById('who').innerHTML=`<b style="color:var(--red)">خلص وقت ${esc(S.t[cur].n)}!</b>`;return}
       document.getElementById('dt'+cur).textContent=c[cur].toFixed(1)},100);
   }
-  draw();
+  draw();IDB.all().then(a=>{mine=a;if(app.querySelector('#cf'))draw()});
 }
 
 /* ---------- 2 ticket ---------- */
